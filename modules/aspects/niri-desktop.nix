@@ -7,7 +7,6 @@
       <nlm/fonts>
       <nlm/pipewire>
       <nlm/niri>
-      <nlm/stylix>
       <nlm/power-mgmt>
       <nlm/services>
       <nlm/smb>
