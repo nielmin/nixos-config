@@ -4,7 +4,7 @@
       environment.systemPackages = with pkgs; [
         freecad
         kicad
-        openscad-unstable
+        # openscad-unstable
         orca-slicer
       ];
     };
