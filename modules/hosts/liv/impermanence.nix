@@ -86,6 +86,7 @@
               directory = ".ssh";
               mode = "0700";
             }
+            "nixos-config"
             "tmp"
             ".config"
             ".mozilla"
