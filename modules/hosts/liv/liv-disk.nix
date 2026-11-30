@@ -31,11 +31,11 @@
                   extraArgs = [ "-f" ];
                   subvolumes = {
                     "/@root" = {
+                      mountOptions = [
+                        "compress=zstd"
+                        "noatime"
+                      ];
                       mountpoint = "/";
-                    };
-                    "/@home" = {
-                      mountOptions = [ "compress=zstd" ];
-                      mountpoint = "/home";
                     };
                     "/@nix" = {
                       mountOptions = [
