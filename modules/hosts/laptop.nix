@@ -17,6 +17,7 @@
       inputs.self.modules.nixos.liv-laptop
       inputs.self.modules.nixos.btrfs
       inputs.self.modules.nixos.desktop
+      inputs.self.modules.nixos.impermanence
     ];
   };
 }
