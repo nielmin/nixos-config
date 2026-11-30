@@ -1,8 +1,52 @@
-{ inputs, ...}: {
+{ inputs, lib, ... }:
+{
   flake.modules.nixos.impermanence = {
     imports = [
       inputs.impermanence.nixosModules.impermanence
     ];
+
+    fileSystems."/persist".neededForBoot = true;
+
+    boot.initrd.postDeviceCommands = lib.mkAfter ''
+      mkdir -p /btrfs_tmp
+      mount -o subvol=/ /dev/disk/by-partlabel/disk-main-root /btrfs_tmp
+
+      mkdir -p /btrfs_tmp/old_roots
+
+      if [[ -e /btrfs_tmp/@root ]]; then
+        timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/@root)" "+%Y-%m-%d_%H:%M:%S")
+        mv /btrfs_tmp/@root "/btrfs_tmp/old_roots/$timestamp"
+      fi
+
+      delete_subvolume_recursively() {
+        local target="$1"
+        [[ -e "$target" ]] || return 0
+
+        local rel_target="''${target#/btrfs_tmp/}"
+        while IFS= read -r subvol_rel; do
+          [[ -n "$subvol_rel" ]] && delete_subvolume_recursively "/btrfs_tmp/$subvol_rel"
+        done < <(btrfs subvolume list -o "$target" | awk -v prefix="$rel_target/" '
+          {
+            path = $0
+            sub(/^.* path /, "", path)
+            if (index(path, prefix) == 1) print path
+          }
+        ')
+
+        btrfs subvolume delete "$target"
+      }
+
+      for old in /btrfs_tmp/old_roots/*; do
+        [[ -e "$old" ]] || continue
+        if find "$old" -maxdepth 0 -mtime +30 | grep -q .; then
+          delete_subvolume_recursively "$old"
+        fi
+      done
+
+      btrfs subvolume create /btrfs_tmp/@root
+      umount /btrfs_tmp
+    '';
+
     environment.persistence."/persist" =
       let
         user = "daniel";
@@ -11,7 +55,6 @@
         hideMounts = true;
         directories = [
           "/etc/NetworkManager/system-connections"
-          "/tmp"
           "/var/log"
           "/var/lib/bluetooth"
           "/var/lib/nixos"
@@ -23,6 +66,7 @@
           "/etc/ssh/ssh_host_ed25519_key"
           "/etc/ssh/ssh_host_ed25519_key.pub"
         ];
+
         users.${user} = {
           directories = [
             "Downloads"
@@ -38,6 +82,7 @@
             ".config"
             ".mozilla"
             ".local/share/direnv"
+            ".local/share/Steam"
             ".steam"
             ".thunderbird"
           ];
