@@ -91,6 +91,7 @@
             ".config"
             ".mozilla"
             ".local/share/direnv"
+            ".local/share/fish"
             ".local/share/Steam"
             ".steam"
             ".thunderbird"
