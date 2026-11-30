@@ -90,9 +90,8 @@
             "tmp"
             ".config"
             ".mozilla"
-            ".local/share/direnv"
-            ".local/share/fish"
-            ".local/share/Steam"
+            ".local/share"
+            ".local/state/wireplumber"
             ".steam"
             ".thunderbird"
           ];
