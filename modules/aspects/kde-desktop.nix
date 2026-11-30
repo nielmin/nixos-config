@@ -34,6 +34,7 @@
       ];
 
       environment.systemPackages = with pkgs; [
+        audacity
         kdePackages.kdenlive
         kdePackages.koko
         kid3
