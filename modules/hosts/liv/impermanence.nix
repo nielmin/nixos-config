@@ -1,5 +1,8 @@
-{
+{ inputs, ...}: {
   flake.modules.nixos.impermanence = {
+    imports = [
+      inputs.impermanence.nixosModules.impermanence
+    ];
     environment.persistence."/persist" =
       let
         user = "daniel";
