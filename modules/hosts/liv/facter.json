@@ -989,6 +989,7 @@
         "fpu_exception": false,
         "cpuid_level": 27,
         "write_protect": false,
+        "tlb_size": 3274,
         "clflush_size": 64,
         "cache_alignment": 64,
         "address_sizes": {
@@ -1346,7 +1347,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.2.8 xhci-hcd",
+          "name": "Linux 6.18.65 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1356,11 +1357,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.02",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.2.8 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.65 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb3/3-0:1.0",
         "sysfs_bus_id": "3-0:1.0",
         "resources": [
@@ -1408,7 +1409,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0002d0702dc09dsc00dp01ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00"
       },
       {
         "index": 42,
@@ -1433,7 +1434,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.2.8 xhci-hcd",
+          "name": "Linux 6.18.65 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1443,11 +1444,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.02",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:14.0",
-        "model": "Linux 7.2.8 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.65 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:14.0/usb4/4-0:1.0",
         "sysfs_bus_id": "4-0:1.0",
         "detail": {
@@ -1485,7 +1486,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0003d0702dc09dsc00dp03ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00"
       },
       {
         "index": 43,
@@ -1510,7 +1511,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.2.8 xhci-hcd",
+          "name": "Linux 6.18.65 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1520,11 +1521,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.02",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:0d.0",
-        "model": "Linux 7.2.8 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.65 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:0d.0/usb1/1-0:1.0",
         "sysfs_bus_id": "1-0:1.0",
         "resources": [
@@ -1572,7 +1573,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0002d0702dc09dsc00dp01ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0002d0618dc09dsc00dp01ic09isc00ip00in00"
       },
       {
         "index": 47,
@@ -1597,7 +1598,7 @@
         },
         "vendor": {
           "hex": "1d6b",
-          "name": "Linux 7.2.8 xhci-hcd",
+          "name": "Linux 6.18.65 xhci-hcd",
           "value": 7531
         },
         "device": {
@@ -1607,11 +1608,11 @@
         },
         "revision": {
           "hex": "0000",
-          "name": "7.02",
+          "name": "6.18",
           "value": 0
         },
         "serial": "0000:00:0d.0",
-        "model": "Linux 7.2.8 xhci-hcd xHCI Host Controller",
+        "model": "Linux 6.18.65 xhci-hcd xHCI Host Controller",
         "sysfs_id": "/devices/pci0000:00/0000:00:0d.0/usb2/2-0:1.0",
         "sysfs_bus_id": "2-0:1.0",
         "detail": {
@@ -1649,7 +1650,7 @@
         "driver_modules": [
           "usbcore"
         ],
-        "module_alias": "usb:v1D6Bp0003d0702dc09dsc00dp03ic09isc00ip00in00"
+        "module_alias": "usb:v1D6Bp0003d0618dc09dsc00dp03ic09isc00ip00in00"
       }
     ],
     "memory": [
@@ -1783,9 +1784,9 @@
           "hex": "101a",
           "value": 4122
         },
-        "sysfs_id": "/devices/pci0000:00/0000:00:15.1/i2c_designware.1/i2c-2/i2c-DELL0A36:00/0018:0488:101A.0001/input/input12",
+        "sysfs_id": "/devices/pci0000:00/0000:00:15.1/i2c_designware.1/i2c-11/i2c-DELL0A36:00/0018:0488:101A.0001/input/input14",
         "unix_device_names": [
-          "/dev/input/event8",
+          "/dev/input/event10",
           "/dev/input/ + handler"
         ]
       }
@@ -3881,9 +3882,9 @@
       "product": "Latitude 7420",
       "version": "",
       "wake_up": {
-        "hex": "0001",
-        "name": "Other",
-        "value": 1
+        "hex": "0006",
+        "name": "Power Switch",
+        "value": 6
       }
     }
   }
