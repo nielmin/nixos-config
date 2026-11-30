@@ -3,7 +3,6 @@
     environment.systemPackages = with pkgs; [
       curl
       dig
-      git
       wget
 
       bat
@@ -30,5 +29,16 @@
 
       zigfetch
     ];
+
+    programs.git = {
+      enable = true;
+      config = {
+        init = {
+          defaultBranch = "main";
+          user.name = "Daniel H";
+          user.email = "whadmia@gmail.com";
+        };
+      };
+    };
   };
 }

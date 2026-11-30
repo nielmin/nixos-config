@@ -36,7 +36,6 @@
         ssh.enable = lib.mkDefault true;
 
         environment.systemPackages = with pkgs; [
-          git
           vim
           wget
         ];
