@@ -6,7 +6,6 @@
 }:
 {
   flake.modules.nixos.liv-laptop = {
-    services.fprintd.enable = true;
   };
 
   flake.nixosConfigurations.liv = inputs.nixpkgs.lib.nixosSystem {
