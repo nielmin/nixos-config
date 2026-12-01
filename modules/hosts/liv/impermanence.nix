@@ -17,16 +17,16 @@
       description = "Wipe btrfs root subvolume to a pristine state";
       before = [ "sysroot.mount" ];
       requires = [
-        "${utils.escapeSystemdPath "/dev/disk/by-partlabel/disk-main-root"}.device"
+        "${utils.escapeSystemdPath "/dev/disk/by-partuuid/49ab11f6-400a-4d5b-b2ab-e8f26474dd88"}.device"
       ];
       after = [
-        "${utils.escapeSystemdPath "/dev/disk/by-partlabel/disk-main-root"}.device"
+        "${utils.escapeSystemdPath "/dev/disk/by-partuuid/49ab11f6-400a-4d5b-b2ab-e8f26474dd88"}.device"
         "local-fs-pre.target"
       ];
 
       script = ''
         mkdir -p /btrfs_tmp
-        mount -o subvol=/ /dev/disk/by-partlabel/disk-main-root /btrfs_tmp
+        mount -o subvol=/ /dev/disk/by-partuuid/49ab11f6-400a-4d5b-b2ab-e8f26474dd88 /btrfs_tmp
         trap 'umount /btrfs_tmp' EXIT
 
         if [[ -e /btrfs_tmp/@root ]]; then
