@@ -1,4 +1,9 @@
-{ inputs, lib, ... }:
+{
+  inputs,
+  lib,
+  utils,
+  ...
+}:
 {
   flake.modules.nixos.impermanence = {
     imports = [
@@ -7,51 +12,37 @@
 
     fileSystems."/persist".neededForBoot = true;
 
-    boot.initrd.systemd.services.rollback = {
-      description = "Rollback Btrfs root subvolume to a pristine state";
-      wantedBy = [ "initrd.target" ];
-      after = [ "dev-disk-by\\x2dpartlabel-disk\\x2dmain\\x2droot.device" ];
-      before = [ "sysroot.mount" ];
-      unitConfig.DefaultDependencies = "no";
+    boot.initrd.systemd.services.wipe-root = {
+      unitConfig.DefaultDependencies = false;
       serviceConfig.Type = "oneshot";
+      wantedBy = [ "initrd.target" ];
+      description = "Wipe btrfs root subvolume to a pristine state";
+      before = [ "sysroot.mount" ];
+      requires = [
+        "${utils.escapeSystemdPath "/dev/disk/by-partlabel/disk-main-root"}.device"
+      ];
+      after = [
+        "${utils.escapeSystemdPath "/dev/disk/by-partlabel/disk-main-root"}.device"
+        "local-fs-pre.target"
+      ];
+
       script = ''
         mkdir -p /btrfs_tmp
         mount -o subvol=/ /dev/disk/by-partlabel/disk-main-root /btrfs_tmp
-
-        mkdir -p /btrfs_tmp/old_roots
+        trap 'umount /btrfs_tmp' EXIT
 
         if [[ -e /btrfs_tmp/@root ]]; then
+          mkdir -p /btrfs_tmp/old_roots
+
           timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/@root)" "+%Y-%m-%d_%H:%M:%S")
           mv /btrfs_tmp/@root "/btrfs_tmp/old_roots/$timestamp"
         fi
 
-        delete_subvolume_recursively() {
-          local target="$1"
-          [[ -e "$target" ]] || return 0
-
-          local rel_target="''${target#/btrfs_tmp/}"
-          while IFS= read -r subvol_rel; do
-            [[ -n "$subvol_rel" ]] && delete_subvolume_recursively "/btrfs_tmp/$subvol_rel"
-          done < <(btrfs subvolume list -o "$target" | awk -v prefix="$rel_target/" '
-            {
-              path = $0
-              sub(/^.* path /, "", path)
-              if (index(path, prefix) == 1) print path
-            }
-          ')
-
-          btrfs subvolume delete "$target"
-        }
-
-        for old in /btrfs_tmp/old_roots/*; do
-          [[ -e "$old" ]] || continue
-          if find "$old" -maxdepth 0 -mtime +30 | grep -q .; then
-            delete_subvolume_recursively "$old"
-          fi
+        for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +30); do
+          btrfs subvolume delete --recursive "$i"
         done
 
         btrfs subvolume create /btrfs_tmp/@root
-        umount /btrfs_tmp
       '';
     };
 
