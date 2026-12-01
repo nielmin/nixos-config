@@ -2,22 +2,20 @@
   flake.wrappers.ghostty =
     { pkgs, wlib, ... }:
     let
-      customThemes = pkgs.runCommand "ghostty-custom-themes" { } ''
-        mkdir -p $out/ghostty/themes
-        cp ${./themes} $out/ghostty/themes
-      '';
+      kodaDark = pkgs.writeText "koda-dark" (builtins.readFile ./themes/koda-dark);
+      kodaLight = pkgs.writeText "koda-light" (builtins.readFile ./themes/koda-light);
     in
     {
       imports = [
         wlib.wrapperModules.ghostty
       ];
-      env.XDG_CONFIG_DIRS.suffix = [ "${customThemes}" ];
+
       settings = {
         font-size = 16;
         font-family = "IoskeleyMonoTerm Nerd Font";
         font-family-bold = "IoskeleyMonoTerm Nerd Font";
 
-        theme = "theme = dark:koda-dark,light:koda-light";
+        theme = "dark:${kodaDark},light:${kodaLight}";
       };
 
     };
