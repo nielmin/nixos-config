@@ -1,11 +1,9 @@
 {
   inputs,
-  lib,
-  utils,
   ...
 }:
 {
-  flake.modules.nixos.impermanence = {
+  flake.modules.nixos.impermanence = { utils, ... }: {
     imports = [
       inputs.impermanence.nixosModules.impermanence
     ];
