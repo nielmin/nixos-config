@@ -4,9 +4,9 @@
 }:
 {
   flake.modules.nixos.dev = { pkgs, ... }: {
-    imports = [
-      inputs.self.modules.nixos.ghostty
-      inputs.self.modules.nixos.neovim
+    imports = with inputs.self.modules.nixos; [
+      ghostty
+      neovim
     ];
 
     environment.systemPackages = with pkgs; [
