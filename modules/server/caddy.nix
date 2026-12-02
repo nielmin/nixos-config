@@ -2,12 +2,12 @@
   flake.modules.nixos.caddy = { config, pkgs, ... }: {
     sops = {
       secrets = {
-        "cf_api_token" = {
+        "cf/liv_kimo_boo" = {
           sopsFile = ../../secrets/secrets.yaml;
         };
       };
       templates."caddy-env".content = ''
-        CF_API_TOKEN=${config.sops.placeholder."cf_api_token"}
+        CF_API_TOKEN=${config.sops.placeholder."cf/liv_kimo_boo"}
       '';
     };
 
