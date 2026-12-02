@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.modules.nixos.graphics = { pkgs, ... }: {
+  flake.modules.nixos.design = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       inkscape
     ];
