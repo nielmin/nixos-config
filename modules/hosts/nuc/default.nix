@@ -17,6 +17,7 @@
         inputs.self.modules.nixos.nuc-disk
         inputs.self.modules.nixos.cpu-intel
         inputs.self.modules.nixos.gfx-intel
+        inputs.quadlet-nix.nixosModules.quadlet
       ];
 
       hardware.facter.reportPath = ./facter.json;
