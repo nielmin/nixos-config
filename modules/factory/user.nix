@@ -1,4 +1,5 @@
 {
+  inputs,
   self,
   ...
 }:
@@ -35,5 +36,6 @@
     homeManager."${username}" = {
       home.username = "${username}";
     };
+    flake.homeConfigurations = inputs.self.lib.mkHomeManager "x86_64-linux" "${username}";
   };
 }
