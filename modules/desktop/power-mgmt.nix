@@ -3,9 +3,10 @@
     services = {
       power-profiles-daemon.enable = false;
 
-      tlp = {
+      tuned = {
         enable = true;
-        pd.enable = true;
+        ppdSupport = true;
+
       };
     };
   };
