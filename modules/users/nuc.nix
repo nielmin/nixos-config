@@ -1,49 +1,40 @@
 {
-  self,
   inputs,
+  lib,
+  self,
   ...
 }:
+let
+  user = "nuc";
+in
 {
-  config.flake.factory.nuc =
+  flake.modules = lib.mkMerge [
+    (self.factory.user "${user}" true)
     {
-      username,
-      isAdmin,
-    }:
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
-    {
-      config = lib.mkMerge [
-        {
-          sops.secrets."users/nuc" = {
-            key = "users/nuc";
-            neededForUsers = true;
-          };
+      nixos.${user} = { config, ... }: {
+        sops.secrets."users/${user}" = {
+          key = "users/${user}";
+          neededForUsers = true;
+        };
 
-          users.mutableUsers = true;
-          users.users."${username}" = {
-            hashedPasswordFile = config.sops.secrets."users/nuc".path;
-            group = username;
+        users = {
+          mutableUsers = true;
+          users."${user}" = {
+            hashedPasswordFile = config.sops.secrets."users/${user}".path;
+            group = user;
             openssh.authorizedKeys.keys = [
               "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEr1KZ+SFRgEcIwCLWMp4bUnyJYtEgUSsR9nBHWR6/Vh daniel@ines"
             ];
             extraGroups = [
-              "video"
-              "wheel"
-              "networkmanager"
-              "incus-admin"
               "dialout"
-            ]
-            ++ lib.optionals isAdmin [
+              "networkmanager"
+              "video"
               "wheel"
             ];
           };
-
-          users.groups.${username} = { };
-        }
-      ];
-    };
+          groups.${user} = { };
+        };
+      };
+    }
+  ];
 }
