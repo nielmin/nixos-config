@@ -6,6 +6,11 @@
 }:
 {
   flake.modules.nixos.liv-laptop = {
+    imports = with inputs.self.modules.nixos; [
+      bluetooth
+      powerManagement
+      uinput
+    ];
   };
 
   flake.nixosConfigurations.liv = inputs.nixpkgs.lib.nixosSystem {
