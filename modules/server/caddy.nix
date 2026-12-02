@@ -17,21 +17,31 @@
         plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
         hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
       };
-      virtualHosts."*.kimo.boo".extraConfig = ''
+      virtualHosts."*.liv.kimo.boo".extraConfig = ''
         tls {
           dns cloudflare {env.CF_API_TOKEN}
           resolvers 1.1.1.1 8.8.8.8
         }
 
-
-        @home host home.kimo.boo
+        @home host home.liv.kimo.boo
         handle @home {
-          reverse_proxy http://10.210.187.105:80
+          respond "home.liv.kimo.boo is working." 200
         }
 
-        @second host second.kimo.boo
-        handle @second {
-          reverse_proxy http://10.210.187.205:80
+        handle {
+          respond "Service not found on this wildcard route." 404
+        }
+      '';
+
+      virtualHosts."*.siv.kimo.boo".extraConfig = ''
+        tls {
+          dns cloudflare {env.CF_API_TOKEN}
+          resolvers 1.1.1.1 8.8.8.8
+        }
+
+        @qbit host qbit.siv.kimo.boo
+        handle @qbit {
+          reverse_proxy http://192.168.1.101:8081
         }
 
         handle {
