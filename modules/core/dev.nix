@@ -5,6 +5,7 @@
 {
   flake.modules.nixos.dev = { pkgs, ... }: {
     imports = with inputs.self.modules.nixos; [
+      fish
       ghostty
       neovim
     ];
@@ -42,7 +43,6 @@
   };
   flake.modules.homeManager.dev = { pkgs, ... }: {
     imports = [
-      inputs.self.modules.homeManager.fish
     ];
   };
 }
