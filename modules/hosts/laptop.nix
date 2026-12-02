@@ -23,6 +23,7 @@
       btrfs
       desktop
       impermanence
+      caddy
     ];
   };
 }
