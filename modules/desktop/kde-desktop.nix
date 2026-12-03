@@ -4,15 +4,18 @@
 }:
 {
   flake.modules.nixos.kde-desktop = { pkgs, ... }: {
-    imports = [
-      inputs.self.modules.nixos.browsers
-      inputs.self.modules.nixos.fonts
-      inputs.self.modules.nixos.udev
-      inputs.self.modules.nixos.pipewire
-      inputs.self.modules.nixos.multimedia
-      inputs.self.modules.nixos.power-mgmt
-      inputs.self.modules.nixos.services
-      inputs.self.modules.nixos.smb
+    imports = with inputs.self.modules.nixos; [
+      browsers
+      fonts
+      kanata
+      multimedia
+      pipewire
+      power-mgmt
+      printing
+      restic
+      scanning
+      smb
+      udev
     ];
     services = {
       displayManager.plasma-login-manager.enable = true;
@@ -48,8 +51,8 @@
     };
   };
   flake.modules.homeManager.kde-desktop = { pkgs, ... }: {
-    imports = [
-      inputs.self.modules.homeManager.multimedia
+    imports = with inputs.self.modules.homeManager; [
+      multimedia
     ];
   };
 }
