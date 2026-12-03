@@ -17,6 +17,7 @@
         inputs.self.modules.nixos.siv-disk
         inputs.self.modules.nixos.cpu-intel
         inputs.self.modules.nixos.gfx-intel
+        inputs.self.modules.nixos.btrfs
       ];
 
       hardware.facter.reportPath = ./facter.json;
