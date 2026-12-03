@@ -16,6 +16,8 @@
         font-family-bold = "IoskeleyMonoTerm Nerd Font";
 
         theme = "dark:${kodaDark},light:${kodaLight}";
+
+        shell-integration-features = "cursor,no-sudo,title,ssh-env,ssh-terminfo,path";
       };
 
     };
