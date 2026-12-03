@@ -45,7 +45,7 @@
         }
 
         @sync host sync.siv.kimo.boo
-        handle @qbit {
+        handle @sync {
           reverse_proxy http://192.168.1.101:8384
         }
 
