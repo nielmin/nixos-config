@@ -17,10 +17,14 @@
 
         theme = "dark:${kodaDark},light:${kodaLight}";
 
+        keybind = [
+          "ctrl+shift+d=close_surface"
+        ];
+
         shell-integration-features = "cursor,no-sudo,title,ssh-env,ssh-terminfo,path";
       };
-
     };
+
   flake.modules.nixos.ghostty = {
     imports = [
       self.wrappers.ghostty.install
