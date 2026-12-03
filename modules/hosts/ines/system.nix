@@ -10,6 +10,7 @@
       core
       ines
       settings
+      deploy-rs
 
       daniel
 
