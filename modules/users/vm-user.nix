@@ -40,10 +40,7 @@
           users.groups.${username} = { };
 
           home-manager.users.${username} = {
-            imports = [
-              inputs.self.modules.homeManager.dev
-              inputs.self.modules.homeManager.multimedia
-            ];
+            imports = [ ];
             programs.home-manager.enable = true;
           };
         }

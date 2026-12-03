@@ -41,8 +41,4 @@
       flake = "/home/daniel/nixos-config";
     };
   };
-  flake.modules.homeManager.dev = { pkgs, ... }: {
-    imports = [
-    ];
-  };
 }
