@@ -20,7 +20,6 @@
       core
       daniel
       liv-laptop
-      btrfs
       desktop
       impermanence
       caddy
