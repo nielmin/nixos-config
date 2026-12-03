@@ -15,8 +15,6 @@
 
       desktop
       cad
-      design
-      emulation
       gaming
       scanning
     ];
