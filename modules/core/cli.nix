@@ -25,7 +25,6 @@
       usbutils
       util-linux
       pciutils
-      v4l-utils
 
       zigfetch
     ];

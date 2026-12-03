@@ -6,6 +6,7 @@
     environment.systemPackages = with pkgs; [
       audacity
       obs-studio
+      v4l-utils
     ];
   };
 
