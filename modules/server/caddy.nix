@@ -44,6 +44,11 @@
           reverse_proxy http://192.168.1.101:8081
         }
 
+        @sync host sync.siv.kimo.boo
+        handle @qbit {
+          reverse_proxy http://192.168.1.101:8384
+        }
+
         handle {
           respond "Service not found on this wildcard route." 404
         }
