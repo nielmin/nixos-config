@@ -1,9 +1,13 @@
 { self, ... }:
 {
   flake.wrappers.fish =
-    { wlib, ... }:
+    { pkgs, wlib, ... }:
     {
       imports = [ wlib.wrapperModules.fish ];
+
+      completionFiles = {
+        "ghostty.fish".path = "${pkgs.ghostty}/share/fish/vendor_completions.d/ghostty.fish";
+      };
 
       configFile.content = ''
         set -g fish_greeting
