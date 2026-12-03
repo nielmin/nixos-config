@@ -8,6 +8,10 @@
       obs-studio
       v4l-utils
     ];
+
+    home-manager.sharedModules = [
+      inputs.self.modules.homeManager.multimedia
+    ];
   };
 
   flake.modules.homeManager.multimedia = { lib, ... }: {
