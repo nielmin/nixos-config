@@ -4,6 +4,7 @@
     { pkgs, wlib, ... }:
     {
       imports = [ wlib.wrapperModules.fish ];
+      flags."--no-config" = false;
 
       completionFiles = {
         "ghostty.fish".path = "${pkgs.ghostty}/share/fish/vendor_completions.d/ghostty.fish";
