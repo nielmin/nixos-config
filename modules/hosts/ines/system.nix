@@ -14,16 +14,11 @@
       daniel
 
       desktop
-      browsers
       cad
       design
       emulation
       gaming
-      multimedia
-      pipewire
-      power-mgmt
       scanning
-      udev
     ];
   };
 }
