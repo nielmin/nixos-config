@@ -12,8 +12,10 @@ Even though the dendritic pattern is supposed to make your configuration more mo
 
 ## Status
 
-The rewrite is a WIP.
-It's not difficult by any means, but it is tedious.
+Rewrite is complete.
+Easier than expected.
+
+All hosts are using this config.
 
 ## Systems
 
