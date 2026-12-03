@@ -6,10 +6,6 @@
       imports = [ wlib.wrapperModules.fish ];
       flags."--no-config" = false;
 
-      completionFiles = {
-        "ghostty.fish".path = "${pkgs.ghostty}/share/fish/vendor_completions.d/ghostty.fish";
-      };
-
       configFile.content = ''
         set -g fish_greeting
         set -g fish_color_autosuggestion brblack
