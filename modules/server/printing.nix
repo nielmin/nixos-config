@@ -1,8 +1,5 @@
 {
   flake.modules.nixos.printing = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-      nssmdns
-    ];
     services = {
       avahi = {
         enable = true;
@@ -14,38 +11,45 @@
           publish-addresses = true;
         };
       };
+
       printing = {
         enable = true;
         listenAddresses = [ "*:631" ];
         allowFrom = [ "all" ];
         browsing = true;
+        browsed.enable = false;
         defaultShared = true;
         openFirewall = true;
         extraConf = ''
-          DefaultEncrytion Never
-          DefaultEncryption Never
+          ServerAlias *
+
           DefaultAuthType None
 
-          # Disable authentication requirement for administrative locations
+          <Location />
+            Order allow,deny
+            Allow all
+          </Location>
+
+          <Location /printers>
+            Order allow,deny
+            Allow all
+          </Location>
+
           <Location /admin>
+            Order allow,deny
+            Allow all
             AuthType None
           </Location>
 
           <Location /admin/conf>
+            Order allow,deny
+            Allow all
             AuthType None
           </Location>
-
-          # Disable auth for admin operation requests
-          <Policy default>
-            <Limit All>
-              AuthType None
-            </Limit>
-          </Policy>
         '';
         drivers = with pkgs; [
           hplip
           cups-filters
-          cups-browsed
           gutenprint
         ];
       };
