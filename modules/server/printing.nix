@@ -43,6 +43,7 @@
           </Policy>
         '';
         drivers = with pkgs; [
+          hplip
           cups-filters
           cups-browsed
           gutenprint
