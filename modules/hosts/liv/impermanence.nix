@@ -26,21 +26,30 @@
 
       script = ''
         mkdir -p /btrfs_tmp
-        mount -o subvol=/ /dev/disk/by-partuuid/49ab11f6-400a-4d5b-b2ab-e8f26474dd88 /btrfs_tmp
+        mount -o subvolid=5 /dev/disk/by-partuuid/49ab11f6-400a-4d5b-b2ab-e8f26474dd88 /btrfs_tmp
         trap 'umount /btrfs_tmp' EXIT
 
         if [[ -e /btrfs_tmp/@root ]]; then
           mkdir -p /btrfs_tmp/old_roots
 
           timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/@root)" "+%Y-%m-%d_%H:%M:%S")
-          mv /btrfs_tmp/@root "/btrfs_tmp/old_roots/$timestamp"
+
+          # Never move into an existing archive
+          dst="/btrfs_tmp/old_roots/$timestamp"; n=0
+          while [[ -e "$dst" ]]; do n=$((n + 1)); dst="/btrfs_tmp/old_roots/$timestamp.$n"; done
+          mv -T /btrfs_tmp/@root "$dst"
+          # Put the old root back if a new one can't be created
+          btrfs subvolume create /btrfs_tmp/@root || { mv -T "$dst" /btrfs_tmp/@root; exit 1; }
+        else
+          btrfs subvolume create /btrfs_tmp/@root
         fi
 
-        for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +30); do
-          btrfs subvolume delete --recursive "$i"
-        done
-
-        btrfs subvolume create /btrfs_tmp/@root
+        # Prune last, only subvolume, and never fail the boot over it
+        while IFS= read -r -d "" i; do
+          if btrfs subvolume show "$i" >/dev/null 2>&1; then
+            btrfs subvolume delete --recursive "$i" || echo "wipe-root: could not delete $i" >&2
+          fi
+        done < <(find /btrfs_tmp/old_roots -mindepth 1 -maxdepth 1 -mtime +30 -print0 2>/dev/null)
       '';
     };
 
