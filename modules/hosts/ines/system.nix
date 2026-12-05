@@ -18,6 +18,7 @@
       cad
       gaming
       scanning
+      syncthing
     ];
   };
 }
