@@ -10,7 +10,8 @@
       nuc
       settings
       core
-      btrfs
+
+      caddy
       octoprint
     ];
   };

@@ -17,6 +17,7 @@
         inputs.self.modules.nixos.nuc-disk
         inputs.self.modules.nixos.cpu-intel
         inputs.self.modules.nixos.gfx-intel
+        inputs.self.modules.nixos.btrfs
         inputs.quadlet-nix.nixosModules.quadlet
       ];
 
@@ -35,31 +36,8 @@
         "sd_mod"
       ];
 
-      environment.systemPackages = with pkgs; [
-        cyme
-      ];
-
       networking.hostName = "nuc";
-      networking = {
-        useDHCP = false;
-        bridges = {
-          "br0" = {
-            interfaces = [ "eth0" ];
-          };
-        };
-        interfaces = {
-          "br0".useDHCP = true;
-        };
-        firewall = {
-          trustedInterfaces = [ "br0" ];
-          allowedTCPPorts = [
-            80
-            443
-            8443
-            8080
-          ];
-        };
-      };
+
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     };
 }
