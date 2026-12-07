@@ -33,6 +33,22 @@
         }
       '';
 
+      virtualHosts."*.nuc.kimo.boo".extraConfig = ''
+        tls {
+          dns cloudflare {env.CF_API_TOKEN}
+          resolvers 1.1.1.1 8.8.8.8
+        }
+
+        @octo host octo.nuc.kimo.boo
+        handle @octo {
+          reverse_proxy http://192.168.1.153:5000
+        }
+
+        handle {
+          respond "Service not found on this wildcard route." 404
+        }
+      '';
+
       virtualHosts."*.siv.kimo.boo".extraConfig = ''
         tls {
           dns cloudflare {env.CF_API_TOKEN}
