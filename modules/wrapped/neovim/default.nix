@@ -3,6 +3,12 @@
   flake.wrappers.neovim = { pkgs, wlib, ... }: {
     imports = [ wlib.wrapperModules.neovim ];
 
+    runtimePkgs = with pkgs; [
+      harper
+      marksman
+      zk
+    ];
+
     settings.config_directory = ./config;
     specs = {
       conform-nvim = {
@@ -52,11 +58,6 @@
       wrappers.neovim.enable = true;
 
       environment = {
-        systemPackages = with pkgs; [
-          harper
-          marksman
-          zk
-        ];
         variables = {
           EDITOR = "nvim";
           VISUAL = "nvim";
