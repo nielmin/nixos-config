@@ -20,7 +20,7 @@
       core
       daniel
       liv-laptop
-      desktop
+      kde-desktop
       impermanence
       caddy
     ];

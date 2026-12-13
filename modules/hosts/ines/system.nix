@@ -14,7 +14,7 @@
 
       daniel
 
-      desktop
+      kde-desktop
       cad
       gaming
       scanning
