@@ -3,14 +3,19 @@
   flake.modules.nixos.zestbay =
     { lib, pkgs, ... }:
     let
-      plugins = with pkgs; [
-        calf
-        deepfilternet
-        lsp-plugins
-        mda_lv2
-        rubberband
-        zam-plugins
-      ];
+      plugins =
+        with pkgs;
+        [
+          calf
+          deepfilternet
+          lsp-plugins
+          mda_lv2
+          rubberband
+          zam-plugins
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
+          x42-plugins
+        ];
     in
     {
       environment.systemPackages = [
