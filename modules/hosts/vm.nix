@@ -19,7 +19,7 @@
       inputs.self.modules.nixos.settings
       inputs.self.modules.nixos.vm
       inputs.self.modules.nixos.core
-      inputs.self.modules.nixos.desktop
+      inputs.self.modules.nixos.kde-desktop
       inputs.self.modules.nixos.vm-desktop
     ];
   };
