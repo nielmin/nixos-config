@@ -30,5 +30,9 @@
       url = "github:nix-community/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zestbay = {
+      url = "github:lemonxah/zestbay/v1.5.2?dir=pkg/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 }
