@@ -16,7 +16,6 @@
       scanning
       smb
       udev
-      zestbay
     ];
     services = {
       displayManager.plasma-login-manager.enable = true;
