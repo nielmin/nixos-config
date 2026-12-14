@@ -10,7 +10,7 @@
     ];
 
     home-manager.sharedModules = [
-      # inputs.self.modules.homeManager.multimedia
+      inputs.self.modules.homeManager.multimedia
     ];
   };
 
