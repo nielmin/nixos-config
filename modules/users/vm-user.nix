@@ -18,8 +18,6 @@
     {
       config = lib.mkMerge [
         {
-          sops.defaultSopsFile = config.sops.defaultSopsFile;
-
           user.userName = username;
 
           users.mutableUsers = true;
