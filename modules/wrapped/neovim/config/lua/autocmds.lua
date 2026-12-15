@@ -5,7 +5,7 @@ autocmd("TextYankPost", {
   desc = "Highlight when yanking (copying) text",
   group = augroup("YankHighlight", { clear = true }),
   callback = function()
-    vim.highlight.on_yank({ timeout = 170 })
+    vim.hl.hl_op({ timeout = 170 })
   end,
 })
 
