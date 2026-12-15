@@ -31,6 +31,7 @@
           };
           serviceConfig = {
             TimeoutStartSec = "60";
+            Restart = "on-failure";
           };
           unitConfig = {
             Description = "Octoprint server";
