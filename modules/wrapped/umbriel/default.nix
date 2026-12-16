@@ -1,11 +1,25 @@
 { inputs, self, ... }: {
   flake.wrappers.umbriel =
-    { pkgs, wlib, ... }:
+    {
+      config,
+      lib,
+      wlib,
+      ...
+    }:
     {
       imports = [
         wlib.wrapperModules.umbriel
       ];
       "config.toml".path = ./config.toml;
+
+      install.modules.nixos =
+        { config, pkgs, ... }:
+        let
+          umbrielWrapped = config.wrappers.umbriel.wrapper;
+        in
+        {
+          services.displayManager.sessionPackages = [ umbrielWrapped ];
+        };
     };
 
   flake.modules.nixos.umbriel = {
