@@ -10,7 +10,7 @@
 
   flake.modules.nixos.umbriel = {
     imports = [
-      self.wrappers.ghostty.install
+      self.wrappers.umbriel.install
     ];
     wrappers.umbriel.enable = true;
   };
