@@ -16,6 +16,7 @@
       scanning
       smb
       udev
+      umbriel
     ];
     services = {
       displayManager.airlock.enable = true;
