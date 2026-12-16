@@ -19,7 +19,7 @@
       umbriel
     ];
     services = {
-      displayManager.airlock.enable = true;
+      displayManager.noctalia-greeter.enable = true;
 
       geoclue2.enable = true;
     };
@@ -33,11 +33,13 @@
     ];
 
     programs = {
-      umbriel.enable = true;
-
       localsend = {
         enable = true;
         openFirewall = true;
+      };
+      noctalia = {
+        enable = true;
+        recommendedServices.enable = true;
       };
     };
   };
