@@ -3,6 +3,7 @@
     environment.systemPackages = with pkgs; [
       freecad
       kicad
+      orca-slicer
     ];
   };
 }
