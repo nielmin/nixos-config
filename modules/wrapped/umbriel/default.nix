@@ -18,9 +18,17 @@
           umbrielWrapped = config.wrappers.umbriel.wrapper;
         in
         {
-          environment.systemPackages = with pkgs; [
-            xdg-desktop-portal-umbriel
-          ];
+          xdg.portal = {
+            enable = true;
+            extraPortals = with pkgs; [
+              xdg-desktop-portal-gtk
+              xdg-desktop-portal-umbriel
+            ];
+            config.umbriel = {
+              default = [ "umbriel" ];
+              "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
+            };
+          };
           services.displayManager.sessionPackages = [ umbrielWrapped ];
         };
     };
