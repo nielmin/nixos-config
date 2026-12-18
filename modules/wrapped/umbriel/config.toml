@@ -195,6 +195,10 @@ numlock_toggle = true
 # up = "overview"
 # down = "overview_spread"
 
+[input.touchpad]
+tap = true
+natural_scroll = true
+
 # ==============================================================================
 # Global shortcut overrides use exact application and shortcut IDs.
 # Sessions of the same app share a key combination when they use the same
