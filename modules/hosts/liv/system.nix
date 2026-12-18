@@ -20,7 +20,7 @@
       core
       daniel
       liv-laptop
-      kde-desktop
+      umbriel-desktop
       impermanence
       caddy
     ];
