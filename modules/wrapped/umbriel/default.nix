@@ -18,6 +18,9 @@
           umbrielWrapped = config.wrappers.umbriel.wrapper;
         in
         {
+          environment.systemPackages = with pkgs; [
+            xdg-desktop-portal-umbriel
+          ];
           services.displayManager.sessionPackages = [ umbrielWrapped ];
         };
     };
