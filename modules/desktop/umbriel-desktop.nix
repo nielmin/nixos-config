@@ -43,7 +43,8 @@
       };
     };
   };
-  flake.modules.homeManager.kde-desktop = { pkgs, ... }: {
+
+  flake.modules.homeManager.umbriel-desktop = { pkgs, ... }: {
     imports = with inputs.self.modules.homeManager; [
       multimedia
     ];
