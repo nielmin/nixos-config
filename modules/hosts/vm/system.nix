@@ -15,12 +15,14 @@
   };
 
   flake.nixosConfigurations.vm = inputs.nixpkgs.lib.nixosSystem {
-    modules = [
-      inputs.self.modules.nixos.settings
-      inputs.self.modules.nixos.vm
-      inputs.self.modules.nixos.core
-      inputs.self.modules.nixos.umbriel-desktop
-      inputs.self.modules.nixos.vm-desktop
+    modules = with inputs.self.modules; [
+      settings
+      vm
+      core
+      vm-desktop
+
+      umbriel-desktop
+      amane
     ];
   };
 }
