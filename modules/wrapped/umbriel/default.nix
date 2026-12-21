@@ -18,6 +18,10 @@
           umbrielWrapped = config.wrappers.umbriel.wrapper;
         in
         {
+          environment.systemPackages = with pkgs; [
+            bibata-cursors
+          ];
+
           programs.dconf = {
             enable = true;
             profiles.user.databases = [
