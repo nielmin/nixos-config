@@ -22,7 +22,7 @@
       settings
 
       umbriel-desktop
-      amane
+      noctalia
     ];
   };
 }
