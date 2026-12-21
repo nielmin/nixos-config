@@ -173,7 +173,7 @@ radius = 3
 #
 
 [input.cursor]
-theme = "Bibata-Modern-Classic"
+theme = "Bibata-Modern-Amber"
 size = 24
 
 [input.keyboard]
