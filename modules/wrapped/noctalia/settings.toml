@@ -163,8 +163,8 @@ recursive                  = true    # include subdirectories when picking rando
 
 [theme]
 mode   = "dark"                     # dark | light | auto
-source = "builtin"                  # builtin | wallpaper | community
-builtin = "Noctalia"                # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
+source = "custom"                   # builtin | wallpaper | community
+# builtin = "Noctalia"              # Ayu | Catppuccin | Dracula | Eldritch | Gruvbox |
                                     # Kanagawa | Noctalia | Nord | Rosé Pine | Tokyo-Night
 # community_palette = "Noctalia"    # fetched from api.noctalia.dev, cached locally
 # wallpaper_scheme  = "m3-content"  # m3-tonal-spot | m3-content | m3-fruit-salad |
@@ -172,6 +172,8 @@ builtin = "Noctalia"                # Ayu | Catppuccin | Dracula | Eldritch | Gr
                                     # dysfunctional | muted
 pure_black_dark = false             # anchor dark surfaces to true black (OLED); applies to
                                     # every palette source, not just wallpaper-generated ones
+
+custom_palette = "custom"
 
 [theme.templates]
 enable_builtin_templates            = true
