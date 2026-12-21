@@ -19,6 +19,10 @@
 
         keybind = [
           "ctrl+shift+d=close_surface"
+          "ctrl+alt+h=goto_split:left"
+          "ctrl+alt+j=goto_split:down"
+          "ctrl+alt+k=goto_split:up"
+          "ctrl+alt+l=goto_split:right"
         ];
 
         shell-integration-features = "cursor,no-sudo,title,ssh-env,ssh-terminfo,path";
