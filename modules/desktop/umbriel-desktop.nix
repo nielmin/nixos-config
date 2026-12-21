@@ -37,10 +37,6 @@
         enable = true;
         openFirewall = true;
       };
-      noctalia = {
-        enable = true;
-        recommendedServices.enable = true;
-      };
     };
   };
 
