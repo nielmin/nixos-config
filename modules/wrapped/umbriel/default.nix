@@ -18,14 +18,30 @@
           umbrielWrapped = config.wrappers.umbriel.wrapper;
         in
         {
+          programs.dconf = {
+            enable = true;
+            profiles.user.databases = [
+              {
+                settings."org/gnome/desktop/interface" = {
+                  color-scheme = "prefer-dark";
+                };
+              }
+            ];
+          };
           xdg.portal = {
             enable = true;
             extraPortals = with pkgs; [
+              glib
+              gsettings-desktop-schemas
+
               xdg-desktop-portal-gtk
               xdg-desktop-portal-umbriel
             ];
             config.umbriel = {
-              default = [ "umbriel" ];
+              default = [
+                "umbriel"
+                "gtk"
+              ];
               "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
             };
           };
