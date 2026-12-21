@@ -19,7 +19,7 @@
       umbriel
     ];
     services = {
-      displayManager.noctalia-greeter.enable = true;
+      displayManager.ly.enable = true;
 
       geoclue2.enable = true;
     };
