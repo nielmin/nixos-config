@@ -21,7 +21,6 @@
       daniel
       liv-laptop
       umbriel-desktop
-      amane
       impermanence
       caddy
     ];
