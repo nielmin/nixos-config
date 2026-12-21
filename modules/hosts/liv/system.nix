@@ -21,6 +21,7 @@
       daniel
       liv-laptop
       umbriel-desktop
+      noctalia
       impermanence
       caddy
     ];
