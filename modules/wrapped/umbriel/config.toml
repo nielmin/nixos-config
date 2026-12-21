@@ -171,6 +171,11 @@ radius = 3
 # x11_input_allow = false # true lets any X11 app control the desktop without a prompt
 # tiled_edge_resize = false # true resizes tiled windows by dragging their edges
 #
+
+[input.cursor]
+theme = "Bibata-Modern-Classic"
+size = 24
+
 [input.keyboard]
 numlock_toggle = true
 
