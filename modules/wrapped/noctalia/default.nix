@@ -19,6 +19,8 @@
     ];
     wrappers.noctalia.enable = true;
 
+    programs.noctalia.recommendedServices.enable = true;
+
     environment.systemPackages = with pkgs; [
       adw-gtk3
       nwg-look
