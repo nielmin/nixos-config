@@ -10,7 +10,6 @@
       imports = [
         wlib.wrapperModules.noctalia
       ];
-      colors = builtins.fromJSON (builtins.readFile ./custom.json);
       settings = builtins.fromTOML (builtins.readFile ./settings.toml);
     };
 
