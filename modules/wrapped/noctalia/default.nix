@@ -19,7 +19,9 @@
     ];
     wrappers.noctalia.enable = true;
 
-    programs.noctalia.recommendedServices.enable = true;
+    services.upower = {
+      enable = true;
+    };
 
     environment.systemPackages = with pkgs; [
       adw-gtk3
