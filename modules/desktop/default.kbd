@@ -3,10 +3,31 @@
 )
 
 (defsrc
- caps
+  caps
+)
+
+(defalias
+  tab_fn (tap-hold-press 200 200 tab (layer-while-held fn))
 )
 
 (deflayermap (default-layer)
- ;; tap caps lock as caps lock, hold caps lock as left control
- caps (tap-hold 100 100 caps lctl)
+  ;; tap caps lock as caps lock, hold caps lock as left control
+  caps (tap-hold 100 100 caps lctl)
+  ;; tap tab as tab, hold tab to activate the fn layer
+  tab  @tab_fn
+)
+
+(deflayermap (fn)
+  1 f1
+  2 f2
+  3 f3
+  4 f4
+  5 f5
+  6 f6
+  7 f7
+  8 f8
+  9 f9
+  0 f10
+  - f11
+  = f12
 )
