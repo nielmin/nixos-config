@@ -7,14 +7,14 @@
 )
 
 (defalias
-  tab_fn (tap-hold-press 200 200 tab (layer-while-held fn))
+  esc_fn (tap-hold-press 200 200 esc (layer-while-held fn))
 )
 
 (deflayermap (default-layer)
   ;; tap caps lock as caps lock, hold caps lock as left control
   caps (tap-hold 100 100 caps lctl)
   ;; tap tab as tab, hold tab to activate the fn layer
-  tab  @tab_fn
+  esc  @esc_fn
 )
 
 (deflayermap (fn)
